@@ -7,7 +7,6 @@
 
 #include "../Histogram.h"
 #include "../RandomEintegerGenerator.h"
-#include "../HistogramBase.h"
 #include "../Log.h" // assumes Logger with default ctor exists (as per assignment)
 
 using namespace Hist;

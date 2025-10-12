@@ -9,17 +9,17 @@ namespace Hist {
 
 /**
  * @class RandomEintegerGenerator
- * @brief Yksinkertainen satunnaisarvojen tuottaja EInteger-tyypille testikäyttöön.
+ * @brief Simple random value generator for the EInteger type.
  *
  * @details
- *  - Satunnaisuuden laatu ei ole kriittinen: käytössä on mt19937 + yhtenäinen jakauma [Zero, Four].
+ *  - The quality of randomness is not critical: uses mt19937 + uniform distribution [Zero, Four].
  */
 class RandomEintegerGenerator final : public RandomEintegerGeneratorBase {
 public:
   RandomEintegerGenerator();
   explicit RandomEintegerGenerator(std::uint32_t seed);
 
-  /// Palauttaa pseudo-satunnaisen EInteger-arvon väliltä [Zero, Four].
+  /// Returns a pseudo-random EInteger value in the range [Zero, Four].
   EInteger operator()() override;
 
 private:

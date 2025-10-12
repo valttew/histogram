@@ -10,30 +10,30 @@ namespace Hist {
 
 /**
  * @class Histogram
- * @brief Kerää lukumääriä EInteger-arvoille ja tarjoaa moodin, minimin ja maksimin.
+ * @brief Collects counts for EInteger values and provides the mode, minimum, and maximum.
  *
  * @details
- *  - Tyhjä aineisto: getMode(), getMinValue() ja getMaxValue() heittävät std::runtime_error.
- *  - Moodi ei yksikäsitteinen (useita arvoja samalla maksimiesiintymismäärällä): getMode() heittää std::logic_error.
+ *  - Empty dataset: getMode(), getMinValue(), and getMaxValue() throw std::runtime_error.
+ *  - Non-unique mode (multiple values share the same maximum frequency): getMode() throws std::logic_error.
  */
 class Histogram final : public HistogramBase {
 public:
-  /// Luo Histogramin ja alustaa oman Logger-instanssin HistogramBase-luokalle.
+  /// Creates a Histogram and initializes its own Logger instance for the HistogramBase class.
   Histogram();
 
-  /// Luo Histogramin käyttäen ulkopuolelta annettua Logger-osoitinta.
+  /// Creates a Histogram using an externally provided Logger pointer.
   explicit Histogram(std::unique_ptr<Logger> logger);
 
-  /// Lisää yhden havaintoon EInteger-tyyppiä.
+  /// Adds a single observation of type EInteger.
   void add(EInteger value) override;
 
-  /// Palauttaa yksikäsitteisen moodin. Heittää std::runtime_error, jos tyhjä. Heittää std::logic_error, jos moodi ei ole yksikäsitteinen.
+  /// Returns the unique mode. Throws std::runtime_error if empty. Throws std::logic_error if the mode is not unique.
   EInteger getMode() const override;
 
-  /// Pienin arvo aineistossa. Heittää std::runtime_error, jos tyhjä.
+  /// Smallest value in the dataset. Throws std::runtime_error if empty.
   EInteger getMinValue() const override;
 
-  /// Suurin arvo aineistossa. Heittää std::runtime_error, jos tyhjä.
+  /// Largest value in the dataset. Throws std::runtime_error if empty.
   EInteger getMaxValue() const override;
 
 private:
