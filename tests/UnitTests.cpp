@@ -5,9 +5,9 @@
 #include <vector>
 #include <limits>
 
-#include "../Histogram.h"
-#include "../RandomEintegerGenerator.h"
-#include "../Log.h" // assumes Logger with default ctor exists (as per assignment)
+#include "../src/Histogram.h"
+#include "../src/RandomEintegerGenerator.h"
+#include "../src/Log.h" // assumes Logger with default ctor exists (as per assignment)
 
 using namespace Hist;
 
