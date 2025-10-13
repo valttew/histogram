@@ -15,12 +15,12 @@ tests/
  └─ UnitTests.cpp
 ```
 
-## Building
+## Building & Testing
 
 You can compile everything with a single `g++` command:
 
 ```bash
-g++ -std=c++20 -O2 -Wall -Wextra   src/Histogram.cpp src/RandomEintegerGenerator.cpp tests/UnitTests.cpp   -Isrc -o unit_tests
+g++ -std=gnu++20 -O2 -Wall -Wextra src\HistogramBase.cpp src\Histogram.cpp src\RandomEintegerGenerator.cpp tests\UnitTests.cpp -Isrc -o unit_tests.exe
 ```
 
 Then run:
